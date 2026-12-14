@@ -1,7 +1,7 @@
 {
- "version": "16.0.2",
- "file": "sketchup_code_16.0.2.zip.b64",
- "size": 629473,
- "sha256": "1a90af41d22598e6686f1a8bc960e8781ad841db71016179bf4b13c343d4f1ec",
- "code_only": true
+ "version": "17.0.0",
+ "file": "sketchup_code_17.0.0.zip.b64",
+ "size": 621343,
+ "sha256": "f0f9c1cf47d8da53912a8e7aaca8e9ec96f4aaf856d490136b978a87025366c7",
+ "code_only": false
 }
