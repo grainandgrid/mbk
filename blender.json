@@ -1,7 +1,7 @@
 {
- "version": "17.0.2",
- "file": "blender_code_17.0.2.zip.b64",
- "size": 716462,
- "sha256": "8d36d5bcfba4529adb6634122e5ebfedafab0da8fb06f033dfd0229f92796c57",
- "code_only": true
+ "version": "17.1.0",
+ "file": "blender_code_17.1.0.zip.b64",
+ "size": 719886,
+ "sha256": "84581fa6623852dc3cb10ad00f55a7ad67c27839bbf7965ecc9d38aef7ea3d29",
+ "code_only": false
 }
