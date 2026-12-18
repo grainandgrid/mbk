@@ -1,7 +1,7 @@
 {
- "version": "21.1.2",
- "file": "blender_code_21.1.2.zip.b64",
- "size": 820084,
- "sha256": "6c82aa2b9a88d304550e2a3fdf965514e050c0f54fae65ac4476048ac6a8b07b",
+ "version": "21.2.0",
+ "file": "blender_code_21.2.0.zip.b64",
+ "size": 835869,
+ "sha256": "0164785d7249b470829f467aaef7a92aedb14327b5717d9fb638b4b2655a7c45",
  "code_only": true
 }
