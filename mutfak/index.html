@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr" class=""><head><meta charset="utf-8">
+<title>Bir mutfakta üç malzeme deneyin | Grain &amp; Grid</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="description" content="Meşe, lacivert ve ceviz arasında kaydırın. Bir yüzeye dokunun; adını, kodunu ve alanını görün.">
+<link rel="canonical" href="https://grainandgrid.github.io/mbk/mutfak/"><link rel="alternate" hreflang="en" href="https://grainandgrid.github.io/mbk/kitchen/"><link rel="alternate" hreflang="tr" href="https://grainandgrid.github.io/mbk/mutfak/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://grainandgrid.github.io/mbk/mutfak/"><meta property="og:title" content="Bir mutfakta üç malzeme deneyin | Grain &amp; Grid"><meta property="og:description" content="Meşe, lacivert ve ceviz arasında kaydırın. Bir yüzeye dokunun; adını, kodunu ve alanını görün."><meta property="og:image" content="https://grainandgrid.github.io/mbk/mutfak/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(plex_1.woff)}@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(plex_2.woff)}
+:root{color-scheme:light;--ink:#343840;--soft:#58606e;--paper:#f4f3f0;--cobalt:#2a4fe0;--alt:env(safe-area-inset-bottom,0px);--ust:env(safe-area-inset-top,0px);--left:env(safe-area-inset-left,0px);--right:0px;--sag:env(safe-area-inset-right,0px);--bar:68px;
+ --sol:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);--dik:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 Plex,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{position:relative;height:100vh;height:100svh;overflow:hidden;timeline-scope:--k}
+.kat{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr) max(42%,272px)/100%;background:var(--b)}
+.oda,.pano{position:relative;overflow:hidden}
+.pano{container-type:size;background:var(--b)}
+.oda img,.oda canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ox,50%) var(--oy,54%);transition:object-position .45s,opacity .28s}
+/* The samples fill the free part of their half; where the ground of the picture ends it fades into the page's */
+.pano canvas{position:absolute;inset:0;width:100%;height:100%}
+.pano img{--s:min((100cqw - 40px)/var(--w),(100cqh - var(--bar) - 48px)/var(--h));
+ -webkit-mask-image:var(--sol),var(--dik);-webkit-mask-composite:source-in;mask-image:var(--sol),var(--dik);mask-composite:intersect;
+ position:absolute;max-width:none;width:var(--s);height:var(--s);left:calc(50cqw - var(--x)*var(--s));top:calc(50cqh - var(--y)*var(--s))}
+canvas{opacity:0;transition:opacity .28s}
+.sec canvas,.pano .zemin{opacity:1}
+.pano{isolation:isolate}.pano .zemin{z-index:-1}
+.js .pano img:not(.kisa){-webkit-mask-image:none;mask-image:none}
+h2{position:absolute;margin:0;left:18px;top:calc(12px + var(--ust));max-width:calc(100% - 36px);text-align:left;font-weight:500;font-size:clamp(27px,7.6vw,34px);line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere;color:#1c1e22;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:.12em}
+.light h2{color:#fff}
+.shade h2{text-shadow:0 0 18px #ffffffb0}
+.shade.light h2{text-shadow:0 0 18px #000000a0}
+#cizgi{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;opacity:0;pointer-events:none}
+#kaydir{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0;scroll-timeline:--k x}
+#kaydir::-webkit-scrollbar{display:none}
+#kaydir i{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+#kaydir:focus-visible{box-shadow:inset 0 0 0 3px var(--cobalt)}
+#et,#not,#cubuk{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg{display:block;margin:auto}
+
+/* The list: under the room where scripts do not run, else for a screen reader and on paper */
+.liste{padding:28px 18px 34px;max-width:680px;margin:auto}
+h3{margin:0 0 14px;font-weight:500;font-size:26px;line-height:1.15;color:#1c1e22}
+ul{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:14px;align-content:center;margin-bottom:12px}
+li img{grid-row:1/3;border-radius:3px;object-fit:cover}
+li b{align-self:end;font-weight:500;font-size:18px;line-height:1.25}
+li span{font-size:15px;color:var(--soft)}
+.dugme{display:inline-block;margin-top:8px;padding:15px 22px;border-radius:4px;background:var(--cobalt);color:#fff;font-weight:500;text-decoration:none}
+/* No script: the swipe drives the next option over this one. Without that either, the options stand under each other */
+html:not(.js) .kat:nth-child(n+2){clip-path:inset(0 0 0 100%)}
+@supports (animation-timeline:scroll()){
+ html:not(.js) .kat:nth-child(n+2){animation:ac linear both;animation-timeline:--k}
+ html:not(.js) .kat:nth-child(2){animation-range:0.000% 50.000%}html:not(.js) .kat:nth-child(3){animation-range:50.000% 100.000%}
+}
+@keyframes ac{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@supports not (animation-timeline:scroll()){
+ html:not(.js) #app{height:auto}
+ html:not(.js) .kat{position:relative;height:100vh;clip-path:none!important}
+ html:not(.js) #kaydir{display:none}
+}
+
+.js,.js body{overflow:hidden;overscroll-behavior:none}
+.js #app{height:100%}
+/* For a screen reader the list of the option in front */
+.js .liste{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.js .liste[hidden],.js .liste p{display:none}
+.js #app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.js #kaydir{touch-action:pan-x pinch-zoom;cursor:pointer}
+.js #kaydir.yakin{touch-action:auto;overflow:hidden}
+#pay{position:absolute;visibility:hidden;padding:var(--ust) var(--sag) var(--alt) var(--left)}
+.js #et,.js #not{display:block}
+.js #cubuk{display:grid}
+#et{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s}
+#et.ac{opacity:1}
+#nokta{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--cobalt)}
+#kart{position:absolute;width:max-content;max-width:min(264px,calc(100vw - 24px));padding:10px 14px 11px;background:var(--paper);border-radius:4px;box-shadow:0 6px 22px #0004;overflow-wrap:anywhere}
+#kart b{display:block;font-weight:500;font-size:18px;line-height:1.25}
+#kart span{display:block;font-size:15px;color:var(--soft)}
+#cubuk{position:absolute;left:0;bottom:0;width:100%;padding:0 16px calc(16px + var(--alt));grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;pointer-events:none}
+.one #cubuk{grid-template-columns:minmax(0,1fr)}
+.one #geri,.one #ileri{display:none}
+#cubuk>*{pointer-events:auto}
+button{min-height:52px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);font:500 17px/1.15 Plex,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .25s,color .25s;padding:4px;text-wrap:balance}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--cobalt)}
+button:disabled{color:#58606e80;cursor:default}
+#sec.ok{background:var(--cobalt);color:#fff}
+#not{position:absolute;left:12px;right:12px;bottom:calc(76px + var(--alt));margin:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+#not.ac{opacity:1}
+#not span:empty{display:none}
+#not span{display:inline-block;padding:3px 10px 4px;border-radius:4px;background:#f4f3f0e8;font-size:15px;line-height:20px;color:#23262c}
+@media (min-aspect-ratio:1/1){
+ .kat{grid-template:100%/minmax(0,1fr) 36%}
+ h2{left:max(34px,calc(var(--left) + 8px));top:calc(26px + var(--ust));font-size:clamp(34px,3.6vw,52px)}
+ .js #cubuk,.js #not{left:auto;right:0;width:36%}
+ #cubuk{padding:0 max(24px,calc(var(--sag) + 8px)) max(24px,calc(var(--alt) + 8px)) 24px}
+ #not{padding:0 max(12px,var(--sag)) 0 12px;bottom:calc(64px + max(24px,var(--alt) + 8px))}
+}
+@media (min-aspect-ratio:1/1) and (max-height:480px){h2{left:max(20px,calc(var(--left) + 8px));top:12px;font-size:28px}#cubuk{padding:0 max(16px,var(--sag)) max(16px,var(--alt)) 16px;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}button{height:46px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Large text on a small screen: the choice gets the whole width, the arrows go under it */
+@media (max-width:280px),(min-aspect-ratio:1/1) and (max-width:600px){html:not(.one) #cubuk{grid-template:"s s" "g i"/1fr 1fr;gap:6px}#geri{grid-area:g}#sec{grid-area:s}#ileri{grid-area:i}button{min-height:44px}}
+/* On paper: each option with its room, its board and its list */
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body,.js,.js body,.js #app,#app{height:auto;overflow:visible}
+ #cizgi,#kaydir,#et,#not,#cubuk,#pay,canvas,.liste p{display:none!important}
+ .pano{--bar:0px}.js .pano img{width:var(--s)!important;height:var(--s)!important;left:calc(50cqw - var(--x)*var(--s))!important;top:calc(50cqh - var(--y)*var(--s))!important}.pano img{-webkit-mask-image:var(--sol),var(--dik)!important;mask-image:var(--sol),var(--dik)!important}
+ .kat,html:not(.js) .kat{position:relative;height:96vh;clip-path:none!important;visibility:visible!important;animation:none!important;break-after:page}
+ .js .liste,.js .liste[hidden]{display:block;position:static;width:auto;height:auto;max-width:680px;padding:28px 18px;clip-path:none;overflow:visible;break-after:page}
+ li{break-inside:avoid}
+}
+</style></head><body>
+<main id="app">
+<h1 class="sr">Mutfak</h1>
+<div id="katlar"><section class="kat " style="--b:#504941;--w:0.2006;--h:0.1236;--x:0.5001;--y:0.5002" aria-label="Mutfak, Meşe"><div class="oda"><img src="room_1.jpg" fetchpriority="high" alt="Mutfak, Meşe"><canvas></canvas><h2>Meşe</h2></div><div class="pano"><img src="board_1.jpg" fetchpriority="high" alt="Malzeme panosu"><canvas></canvas></div></section><section class="kat " style="--b:#58524a;--w:0.2417;--h:0.1237;--x:0.5000;--y:0.4999" aria-label="Mutfak, Lacivert"><div class="oda"><img src="room_2.jpg" fetchpriority="low" alt="Mutfak, Lacivert"><canvas></canvas><h2>Lacivert</h2></div><div class="pano"><img src="board_2.jpg" fetchpriority="low" alt="Malzeme panosu"><canvas></canvas></div></section><section class="kat " style="--b:#524b43;--w:0.2145;--h:0.1182;--x:0.5002;--y:0.5002" aria-label="Mutfak, Ceviz"><div class="oda"><img src="room_3.jpg" fetchpriority="low" alt="Mutfak, Ceviz"><canvas></canvas><h2>Ceviz</h2></div><div class="pano"><img src="board_3.jpg" fetchpriority="low" alt="Malzeme panosu"><canvas></canvas></div></section></div>
+<div id="cizgi"></div>
+<div id="kaydir" tabindex="0" role="group" aria-label="Seçenekler. Sol ve sağ ok tuşlarıyla değiştirin"><i></i><i></i><i></i></div>
+<div id="pay" aria-hidden="true"></div>
+<div id="et" aria-hidden="true"><div id="nokta"></div><div id="kart"></div></div>
+<p id="not"><span></span></p>
+<div id="cubuk">
+<button id="geri" aria-label="Önceki seçenek"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.5 4 6.5 11l7 7"/></svg></button>
+<button id="sec">Bunu seçiyorum</button>
+<button id="ileri" aria-label="Sonraki seçenek"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8.5 4 7 7-7 7"/></svg></button>
+</div>
+<p id="duyuru" class="sr" aria-live="polite"></p>
+</main>
+<section class="liste"><h3>Meşe</h3><ul><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABYAFgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6BYDr5y/gKbxjmdvw4pdp7RgUEuBwn5V5J6Q3KZOZZT9CaCsRHWQ/XNOHmnnCgUZbdgsPyoAaBHjlWpcqPuxkD2AoJx1kH5Ug68TU7gLv9EP6Ck3yZyE/WkZsf8tP5Um5WGDIaQDt8h/gH50m+TP3B+dINv8Az0IpCvpIfyouA7zX/uDP1opm3J5lx+FFFwJGCnjD0mwdlen7mHVj/wB9Cmlj13N/30KAG7X5xG3407Y23JiNIGwep/76ozgHofq9ABs3dYjRsIPEIpm/PBx/33Rhc8kf990ASeWwGfKUfjSbGxyi1GCgbnB+rmgvGOcp+LUAPEY7qPzpCn+yDTN8eB/q/wDvqnZTqFQ/RqAF8sHjy1H40U35c8qB/wACooAmwPu+WKTYw6Rr+dGY+2cfjSFovf8AWgBdkv8AcUfjRtf0UfjTSYc5yaC8HqTTADHJ2Zc/jTds44JQ/jQfJJz/AENNcwg8D9DSAfiXHJX9aArnqV/KmI0POd360pMA7t+tFkFx3lv1AQ/UUnlvnJSOkzCTwsh/OnDyv7rilYLjdj55SOig+Weiyj6H/wCvRTsguSlZOgZR9RRiTHVPypnljPCzUoTsqzf99Y/rT0GO2y4z8n1xQRIR99fypphJXhZD9Wo8kDkwv+dIQuJMf6xfyppEnHzr/wB800wLn/VP+f8A9ejygP8Ali35/wD16BjxvGRuX8qawfOQ6dfSm7FB/wBU35j/ABo8sHOYSfrigB6+Znl0prkk/wCvApFjABxCOfpRsOOIf1FAhARjDXFFGHzxCo/GigCXOD/y1x7A0uR6zfqKb+8z/rP0FKfMx/rSfwFAwBUnJEp/OkIQ/wDLKQ0m2XH+uak2OT/rG+uaLgOGc/6p8fWkKjvG5pPK9ZGP40eXx95vzpXCwmz+7A/4ml28cw/rTCEHWU/iaQmEdZP1ouFh+3j/AFQH/AqPm/54j/vqo98B45P0o3RD+F80BYkx6x/+PUVFlf7jn8aKAsWeeuKgeaVTgJRRSlsOO5EZpi3cUhmm6ZoorJmsSEtL3Zse1KjA8Fmz70UUkymTqkOOeT71KFTsgooraOpgxxCgYAH4UYBOD+ZooqrEMCAOmPrRRRVoR//Z" alt="" width="66" height="66"><b>Açık meşe</b><span>WD-02 · Sabit mobilya, Duvar</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABaAFoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6zAwOCDSYwR0FHY4FBPO7HTtWZoK2fY0gPOMdaBwu6kyC1ABuJJWgDqe4pBz7EUdMigBMneOKU/TrSegxSZzjAoAUH1PFNPXHQUp4yBRnJ96AEzg+1L83p+tJ0PFLt9xQBLndmm7QQ1LyTjpSHjigAHTkjFBwOmKTq3TpSYXqQcnpQAuMqcZzR36UDOKTJDY7UAKTxzxTerZB607rnNN3ArQAAAHHXmkJJHAoOBgZ4PekyQAAc0ALjrkdKbvP92nd8kUm4elK4EvHXJpMjPQ0vJPtSFgBg0wFHI60jH5gM0hA6AUuQMcUAIMFMDNIeo65p3sB0pvGc96AD3Bx9aMYAxjFIevrSZ4Izg0ALnJ5GQKTjlh19KM9BR1YjqKVwAkkUUnyjjPWl3AcUgJD7kUYGOBSkdqTGOM1QCZ5o5IxSc56cetHRsjNABklsdBSNkHOaVmHBxzRnPvQAdwR+dN6MT1NLgg8n8qO+RQA1cnIbjvQOD1pf4uRSE0mAmBu9KTYfWlGeCeeaX5vWhICXnOd2aaxbPHpQOW64PrS8Z5JzTAQcL7UvuDScEZ9KQnA6UAHzHGRmk7ClBOc0hxkHNAB/vHmjn8KM8dqQtggcn3pXAUn/wDXTT97GKXseMmgZJ5FIBOh5NGDSHk9Oafn2/Si4DiATzj6UoC7aav32pe9UAHOPftSE8Y/M0N0/CkP3RQAuecCk6Hmg/epF++aVwFyckA/nSdvX1pXpF+4aQCHI6dKP4utKPumhu9ACE84pufd6b/HT8n1NAH/2Q==" alt="" width="66" height="66"><b>Beyaz kuvars</b><span>ST-01 · Sabit mobilya</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAyADIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6o/GiiiszQKTNBpKADvRRRUgFFFFOwDj0pMmjNJTADRRRQAUUUmakBaKT8aKoBaKKKACjNFIetACmm0uaSpAKKKKdxajqKKKYwpveiigAo7UUVIB2ooooA//Z" alt="" width="66" height="66"><b>Beyaz karo</b><span>TL-01 · Duvar · 3,30 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABiAGIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3WLOBVpKqxfdFWkrItl20/wBbmtQdKy7P79agpDFHWlpo606gApvanU2gAooooAKKKMigAyKKbRQBy8PQYqwtVougqytUJl+y+9WkKzrIc1oVIx1FJzS/WgAoooyKACikJpcigAptLn0pKACiiigDloulWVqrF0q0nSmJmlYjKk1eqnYj5M1dwaQxaKKKAENGDS0UAJg0lLk0lABRkUHpSYNAC8+lFFFAHLQjpVpelV4+gqyo4oEzTsh+6FXciqlmP3QqzQMXJo5pKdkUAFFJ60GgBKKKMUAFFFGRQAc+lFGRRQBzEfarC1AlWFoA1rT/AFIqzg1Xtf8AUirNADaKdgUnagBKKKKAF+tBNJRQAUmDS0UANop1FAHNoKmXrSKtSIvzDjvQBq2/+pFTio4R+6FSdqAFpOlLRkUAGBTadRgUANooooAKKKKACiiigDDWnp98fWiigDYi/wBWKfRRQAUUUUAFFFFAB2ptFFABRRRQAUUUUAf/2Q==" alt="" width="66" height="66"><b>Tebeşir beyazı boya</b><span>PT-01 · Duvar, Tavan · 53,57 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAByAHIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD33bmVQ+SoG6gkHOCM9eBUmN29mHQcduKa4EZDAFiwH4VxnTcbJyBz+dRDO84POec1NLuDEEg5pmAYsdKBiOASFIIPtTdpLjBOB1xT2IwFXoB1pCcLn/JoAYUXO3JFIFYAYYnn0pync+CBmkbduXpgH1oAaWLnb2zg0q4SUkHJ6Uh4lw3I9RSHGeO3egAducKAPc0mSOo5HpTDjfkjI9B1pZCSowME+tAA2CeO9PjjPH5ZoCfKCxFNDvGx25I9KAJfs0ePvCiot8x5wPzooAvl23fMAF6U2R1/Kld8sBxjHeom68dKBIVjlt3PekJ3bWDFfl5FIWOzbjpTTtLDPHOBQMUYCkgU13OAF4Jpy7QxAchcelIgQPnHB4+lACbBvYkklRnIPem5AIJzxQ7JuJxgY60LuKHjkGgBGYjG05zQ3VePvdacEGAzds8imn5SFzk0AJt4xmkCklWH5GlBJnA/EU/b8oB7UAK5X07YqA/e69BTyeDu/Cmx/NJjHPegB4xgcGik/GigCXazKVbgDpimqSjMHAzng1LtQAbSSxNRgkuVPODnNACs5cjjBHrTVH7xSRkZ5zRISp+Qgk0qKSTuYjPagA3KMgsQfcUnmNxuUbfUUkmVaPaNxJ5pSyMojBK4P1oAbtDhwy8Y7dankeNsKAQophJ84gD5QOoNR8sMJ1NAC9QAp+Umo23eYdrdO1OQDcQTz60zIz2yTxQA7q+7HbmpGbK56E9agO/zQIxgZwc0rfeKKRg0ADA4znHP505GK84ApjgkqOA3qKeqksScZoAXA9KKfsH95vzooAUM5j3soce3amehJ2k9c1JJmMkYwvTANML7R94ZA5HrQAhDK4HUZp5J3jg98U0yhsFBjHODSxnP8XPPFACxKBudjtJGeabuCuTgHHPHrTmb5ThcEgUyRSfnUDggelAE0TAxMrAlic5qLbjOVG4Hn1qQMfIDBhwcH1qI/Mx9+/rQAFsZJPPvUbKjIevTgj1pzDgk4z0FNVeMHoKQByq5yaQA+ZnjpSEr8qA8mhdyyckkYxzTADI6uBtB/pU8SMUJ7VXQKJC2M9uDVouVVcAe9AFQykEj5fzop7WLMxOF5OetFAExIVN3Q/pQSrhQAOe9Irk+m3ufel2q2dx5xkdvwoARlAkKDkCmx4PzEYY+h6U7LjkgHPOKT5PMwMDI6elADwcTFP4cZoYMqA9cmk5BJHYYNQTGQso3Njp9KAJwQIGA7moumCc4HFSBflyOuenrTH+uRmgEIxJbBFHRQexPNNbkDAJpS+1gv+RQBHkrIhA4JwPQU9HAzkZANLyGLZGKi6YUHaSMn3pMBVX5wV7nJ5qy25kIAwT61Wj4HJA5zUoYFfM7A8e9CAeJpQMZXiik3f7P60UwJSuB8o69aYDhtrLjPbNTuRv4Oc8D61VBJmJYHIGDQArZyARznikAKzE8HihvVW/PtSbsISGOR0PrSYDlcKGHr3NGAJAQNyk9TTfv8kZ9aFbnYwyOopgOYkyHgkdjTWG5s5696G3AdePQdqaxwwbtSYAwIXk5waQY5BAND4Jzj/69MBOMikAZXOMbj6elI+doPbsaVgpBYgZp2FZVVF4BoAaiExYztPepllQQqq8gdzTCPQkNg4psdvtUM8jHnIB6CgBx5Oc0U0nk/vD/AN80UAXGKnPy5f8AhpqoMAsAH53DNC4DYAyeoNNb5uRnNUA0tHuG8gccYpjhVQgEnJ4yKdyd3QnHAprMFQDrSYArFEwf0o2gpkcH3oLbeDx6dxQhRwGj+bB7dKQCbugP3T0xSOMrtXn3p+MjnOO+aaRhfkAx7UAIzDjGD/SogTn5lwc4GD1p7FAoY5poBIBYY54oAchUkgt06CkaQKjHGPpQQpxx8wFJtLrtYD2NADzuMQfOMDIzQzsUKJ9KR2zH5YxxjNIcEY55PPtQA4KwGDRT8t2k/SigBzE5znmgk7CMnFFFA0Ml4HHpTlA+y5wM460UUAxkfITPNPswNknH8QoopoQp4nOP7o/nUcnU/hRRQwGPyjZ9aR/vL9KKKQC9l+tNcnHX1/nRRQA2H7h/Cnkn7Tjtu/pRRQAx/wDWN9aKKKAP/9k=" alt="" width="66" height="66"><b>Mikro beton</b><span>PL-01 · Döşeme · 20,16 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAUABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD69ZtGf70UR/AVE9n4el+9bwn/AICK+cI/j14SfgaqB9a0IfjV4Wl5XWYh9WxSC570dF8Mucm0tz9VFFeJJ8YPDTJldct/++6KB3Pz4bep4lf86QzTqMrM/wCdFFSMYL26H/Ld/wA6KKKAP//Z" alt="" width="66" height="66"><b>Fırçalı çelik</b><span>MT-01 · Aksesuar</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAaABoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzM+BdIPG38qjbwHpX91vypp8R5P8ArKafEQz/AKyvD5Zdz27x7CHwHpvpj8KT/hBNN9D+Qp3/AAkSj/loKP8AhIV/56CnaQXh2Pn3/hMNT/57frSf8JfqX/PWueoAz1r1OSPY8vnZ0P8Awl+pf89TR/wl+pf89jXP4HoKMD0FPkj2DnZ//9k=" alt="" width="66" height="66"><b>Koyu bronz</b><span>MT-05 · Aksesuar</span></li></ul><p><a class="dugme" href="https://grainandgrid.gumroad.com/">Kendi odanızla yapın</a></p></section><section class="liste"><h3>Lacivert</h3><ul><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAsACwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxb7QynGCRSi5LLgqRSmLjoaa0IxjivHuj2tRwucNgk0vnxtwOKhMeBjt65pvlknI/OjQd2WGwy4z+tRiNccuR+NNCSL90n8KaYyT3osK5LtmDffUims0o6xq30qTy5+0qmkENwv8Ay0Si47DDK2MCLP0pgknZtnl7QalPnrkkpxTRJNnOz8hTFYPII6yMfY0eU3Y5/GmNJO/8Bz9Kb+/HRTSsFx+5s53IB6804tIefMU/jTZYo1HC/rUi28RX7uPpQ7dQuAlOMsR+dL5iFcgDHtUD28Zbofzqrt2k4ZvzoST2DmsXw4J5DfWjcn981nkugGHalM8v9803EFI//9k=" alt="" width="66" height="66"><b>Ceviz</b><span>WD-01 · Sabit mobilya</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABiAGIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6n5pp9Kc3TionTcCDWJoNKjO4dalFR4OMYpwPSgB56UmcdaDTTzQwHE8cU09KWkPSgBuOQc0p6GmPJgc04fXg0ALSE8YpaTvQAcUUYNFADyaQ8044pO+aAGg80dcUE00nmgBxNNBAOM0BTnLHNRyYUdcUATbgDTNwJ4NQb2J+/wC2Keo/iBoASQcDHWpVB2DtTeWx2xTweKAF5ApKXqKSgA+b0opcUUASE8UzNKSccGmnNAAT2po64pTx1pCM4NADiQBk1XkkVjjqKmc4jz+lVyOPegCCSOQNuBPtUkMxHDjmrK4ORjOKruEM2aALAYHpT+3PWo4woA9ak7UAFJ3o96SgAyaKXPtRQBL3pD1ozzQaAGkZFN5z1p9NJ54oAZN90GoR8x6/WpJUZgAOaiijkEm49u1AE6nCgHiq0wKy5A61YYbiAO3NRzRu/Gce9AEkR3RgmpKjiG1MGn5FAB2pMUpo6mgAwaKWigB2enWlPQUKVYZWkIyaAAjPFJ7UgYknNKaAEIpMc570pPFHvQAA4HNNY5pTTTQAwHH0p6jIzQVFIh6g0AOxjvRnmm7hmnUALzRTc0UASKRuYgcU7OaTGBiigBDSnpTTndSE5OAeaAF7YNNAIbOeKVVIHJpaAA1GTg5p5NMKkmgADbqachiKeFAFQynB4Y0AKSACSKVXfpioWcpFkgt9KEYttYhgehFAE+feim49qKALVNfpRRQAp/1f4VCvXNFFAEtJ2oooAQ0o6UUUANbrVaX/AFy/WiigBZPu1FASXbJJ5oooAQk5PJooooA//9k=" alt="" width="66" height="66"><b>Beyaz mermer</b><span>ST-01 · Duvar, Sabit mobilya, Mobilya · Duvar: 3,30 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAByAHIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6OPrSE0tNrhOwM0Z60UhpABpufWlNNpAGaaTxS9qSgBCaSik/GgBaaaKTNABmmnpS0hoKDFFGTRQBezSZopD0p3JDJpM0UhNIAzTSeaM0lABSGg0lABSUmaTNAAaSg0lA0BptLSdqBic0UUUAXjSZpc02gkXNNJozSGgApDRmkoAKQmjNJmgBCaSgmkJoGgNIT60UmaBiGg9KKTrQAtFMzRRcC/SZozSUEhSUfjTSaAFptFJmgBabSk802gdgzSUU0mgYuaQ0UmaACkopCfSkwFoptFIC8aaelHaiqJENBoJzTT0oADSZopDQULTc0GkoAM0lFIaAD8ab0paQ0rgGaSjNJmkAZopKKALppM0E8UlUSKTTaKSgpCGg0UmaADNJmgmm0AKaSkNIaVwCjNIaTNIBSaSkNJQAUUZFFAFw0UmaTNUAUGjPNNoAM+9FITSZzRcBSc0maKaakApCaKQmgAozikNJQAUhNGaTNABz6UUc+lFAFyg/dooqgG0UUUAI3Sk70UVICGkoooAb3oaiigBB0pKKKAG0neiigBKKKKAP/9k=" alt="" width="66" height="66"><b>Kum rengi porselen</b><span>TL-01 · Döşeme · 20,16 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAA6ADoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD68PSm0UVmaBRRRQAUnNLRQJBSYpaKkYUh9KWk75qgFopM0ZoAD1ozS02gBc0tNopMB2aQ9KCKCc0wEoHWiigBc0lFFABRRSZpMB340lFFMAo7UUnY0ALRTaKAHHpTaKKTA//Z" alt="" width="66" height="66"><b>Tebeşir beyazı boya</b><span>PT-01 · Duvar, Tavan · 53,57 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABsAGwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5x+zSf3TR9mk/umtQgZor2OU8m5lfZpP7poNtIf4a1MA0YFHKHMZX2aTB4pPs8n901qkAdqOPQUcoXMr7NJ/dNH2d/wC6a1cA9qaQM9KOULmV9nk/u0eRJ/dNatGBRYOYyvIf+6atWylRzVraPSgKBRYVxe9FFFAiU9aSlxRiqASk5pxpKAG5zRSkUlABSGlpDSYCUUZxRnNIAooooAQmjNHAoz7UAT0UHpTc5qgCiikzQAZpKKKACkpabQAUUUUmAUHpRSHpSATOaXNJRQBP/DSUvakqgEJxSU7GaQjFACUUUhoAXtTaXPFJQAUZxRSdaGAZo69aDSVIBRQelA6UAT+tJS+tJVCQGkNLTaBhRRSGgBKKKKGAUnSgdTQakBM5ooozQAUmaWkxQBZptOPSm1QkITikpSM0lAwpCaD1pKACkJpaQ9KGAmaKKKkApOvWlpOlAB0ozSZzRQBa7U2nmkqiRtNp5ppoHcaaSlNJQMKD0pCcUZoYCUUUhOKkAJxSZzRnNJ3oAWkJ5o6UlAH/2Q==" alt="" width="66" height="66"><b>Mürekkep mavisi boya</b><span>PT-02 · Sabit mobilya, Duvar, Aksesuar</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAWABYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0uTwRZMflKD6iq8ngK2ZeEiP4CsSL4naHKvy6nD/33V6L4gaTIPk1CI/8DFFwHn4eW5P+oh/AUVYTxrYt0vIsez0UAfBYGpw9bvp6E0w6rqUJ4u5B9GNFFZlDx4l1mM4F9N/32aKKKdwP/9k=" alt="" width="66" height="66"><b>Fırçalı çelik</b><span>MT-01 · Aksesuar</span></li></ul><p><a class="dugme" href="https://grainandgrid.gumroad.com/">Kendi odanızla yapın</a></p></section><section class="liste"><h3>Ceviz</h3><ul><li><img src="data:image/jpeg;base64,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" alt="" width="66" height="66"><b>Ceviz</b><span>WD-02 · Sabit mobilya, Duvar</span></li><li><img src="data:image/jpeg;base64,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" alt="" width="66" height="66"><b>Kireç taşı</b><span>ST-01 · Duvar, Sabit mobilya, Mobilya · Duvar: 3,30 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABUAFQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3yM9KsoaqxVYSsuhRr23+pFTVBbZ8kVPSKFFLSZ9qM0ALRSZ9qSgB1ITSUUAFFFFAHMx9qsp1FVY6sp2oEbFt/qRU+Peq9t/qRU9Ax3am96cOlFAB2ptO7U2gAooooAKKKKAOYj7VYQ1WiNWU60CNi1/1IqfvUFr/AKkVPQMdSZ9qSigBc0lFFABRRRQAUUmTRQBy8VWUqrF0FWk60AbFr/qRU4qC1H7gVPQAtFFFABRRRQAUUmaWgBPpRS0UAcvF0FWB2qvF0FWVoA2LX/UCp6r23+pFTd6AHUUUUAFHaikPSgBKKKKACiiigDmYu1WFoooA17b/AFQqeiigBRS0UUAJiloooAQ9aD0oooASiiigD//Z" alt="" width="66" height="66"><b>Tebeşir beyazı boya</b><span>PT-01 · Duvar, Tavan · 53,57 m²</span></li><li><img src="data:image/jpeg;base64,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" alt="" width="66" height="66"><b>Mikro beton</b><span>PL-01 · Döşeme · 20,16 m²</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAUABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7MMlgnaIflSNeaeo5Mf6V8v3H7QHhhQf+JuT9KzJ/2ivDSZxeytikFz6xOqaeON6fnRXx4/7Snh3ecSTmigD44RS/3pH/ADqwllG4yZJf++qKKRRMNItioJeXnnqP8KKKKAP/2Q==" alt="" width="66" height="66"><b>Fırçalı çelik</b><span>MT-01 · Aksesuar</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAWABYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDtv+EB0X/n3i49qY3gHRz/AMu8X4CuW/4WdovUalGf+BUn/CztH/6CEY/4FXydl2Pdu+50p+HmjMf9Sn5UVzJ+J+kf9BKL/vqiiy7Bd9z4u36h/wA/P6mgS6h/z8n/AL6NFFevZHAL5l+etyf++jRRRTsgP//Z" alt="" width="66" height="66"><b>Fırçalı pirinç</b><span>MT-03 · Aksesuar</span></li><li><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAWABYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBR4G8CQHnLgegp3/CP+CIPuWW7H+yK8rm8d5HzXI/MVRl8eRgn/S1H/Aq8P2cme3zxR7F9j8HR8LpqfjRXh8nxAtwebtfzop+xkHtYngR1G8kPM7/iaYbm5Y485vzoor1DzB6xXL8+aPxP/wBaiiikwSP/2Q==" alt="" width="66" height="66"><b>Koyu bronz</b><span>MT-05 · Aksesuar</span></li></ul><p><a class="dugme" href="https://grainandgrid.gumroad.com/">Kendi odanızla yapın</a></p></section>
+<script>
+{
+const D={"step": 6, "say": {"option": "{n} seçeneği", "numbered": "{n}. seçenek", "choose": "Bunu seçiyorum", "approve": "Onaylıyorum", "send": "Kendi odanızla yapın", "yours": "Seçiminiz: {v}", "hint": "Kaydırın ya da bir yüzeye dokunun", "hint1": "Bir yüzeye ya da numuneye dokunun", "copied": "Kopyalandı. Tasarımcınıza mesaj olarak yapıştırın", "text": "{room} ({date}) için seçimim: {v}.", "text1": "{room} ({date}): Bu malzemeleri onaylıyorum.", "prev": "Önceki seçenek", "next": "Sonraki seçenek", "options": "Seçenekler. Sol ve sağ ok tuşlarıyla değiştirin", "board": "Malzeme panosu", "and": "ve", "title": "Malzeme panosu"}, "v": [{"ad": "Meşe", "mask": "mask_1.png", "n": [{"a": "Koyu bronz", "l": ["MT-05", "Aksesuar"], "i": 1, "q": [[0.4792, 0.5619], [0.5645, 0.5619], [0.5645, 0.5503], [0.4792, 0.5503]]}, {"a": "Fırçalı çelik", "l": ["MT-01", "Aksesuar"], "i": 2, "q": [[0.4127, 0.5587], [0.4777, 0.562], [0.4782, 0.5532], [0.4132, 0.5498]]}, {"a": "Beyaz kuvars", "l": ["ST-01", "Sabit mobilya"], "i": 3, "q": [[0.4522, 0.4912], [0.5313, 0.4956], [0.5335, 0.4561], [0.4544, 0.4516]]}, {"a": "Açık meşe", "l": ["WD-02", "Sabit mobilya, Duvar"], "i": 4, "q": [[0.472, 0.5485], [0.6004, 0.5485], [0.6004, 0.5099], [0.472, 0.5099]]}, {"a": "Mikro beton", "l": ["PL-01", "Döşeme", "20,16 m²"], "i": 5, "q": [[0.3998, 0.5149], [0.4489, 0.5189], [0.4551, 0.4424], [0.4059, 0.4384]]}, {"a": "Beyaz karo", "l": ["TL-01", "Duvar", "3,30 m²"], "i": 6, "q": [[0.4217, 0.5397], [0.4698, 0.5436], [0.4718, 0.5196], [0.4237, 0.5156]]}, {"a": "Tebeşir beyazı boya", "l": ["PT-01", "Duvar, Tavan", "53,57 m²"], "i": 7, "q": [[0.5279, 0.5186], [0.5767, 0.515], [0.5711, 0.4391], [0.5223, 0.4427]]}]}, {"ad": "Lacivert", "mask": "mask_2.png", "n": [{"a": "Fırçalı çelik", "l": ["MT-01", "Aksesuar"], "i": 1, "q": [[0.5214, 0.5521], [0.594, 0.5568], [0.5946, 0.5469], [0.522, 0.5422]]}, {"a": "Beyaz mermer", "l": ["ST-01", "Duvar, Sabit mobilya, Mobilya", "Duvar: 3,30 m²"], "i": 2, "q": [[0.5085, 0.498], [0.5948, 0.498], [0.5948, 0.4549], [0.5085, 0.4549]]}, {"a": "Ceviz", "l": ["WD-01", "Sabit mobilya"], "i": 3, "q": [[0.4539, 0.5576], [0.5199, 0.5591], [0.5204, 0.5392], [0.4543, 0.5378]]}, {"a": "Kum rengi porselen", "l": ["TL-01", "Döşeme", "20,16 m²"], "i": 4, "q": [[0.4081, 0.537], [0.5071, 0.537], [0.5071, 0.438], [0.4081, 0.438]]}, {"a": "Tebeşir beyazı boya", "l": ["PT-01", "Duvar, Tavan", "53,57 m²"], "i": 5, "q": [[0.3846, 0.5617], [0.4332, 0.5581], [0.4276, 0.4826], [0.3791, 0.4862]]}, {"a": "Mürekkep mavisi boya", "l": ["PT-02", "Sabit mobilya, Duvar, Aksesuar"], "i": 6, "q": [[0.5722, 0.5613], [0.6208, 0.5608], [0.62, 0.4852], [0.5714, 0.4857]]}]}, {"ad": "Ceviz", "mask": "mask_3.png", "n": [{"a": "Koyu bronz", "l": ["MT-05", "Aksesuar"], "i": 1, "q": [[0.403, 0.5398], [0.4777, 0.5345], [0.4769, 0.5243], [0.4023, 0.5297]]}, {"a": "Fırçalı pirinç", "l": ["MT-03", "Aksesuar"], "i": 2, "q": [[0.48, 0.5581], [0.5516, 0.5582], [0.5516, 0.5485], [0.48, 0.5484]]}, {"a": "Fırçalı çelik", "l": ["MT-01", "Aksesuar"], "i": 3, "q": [[0.4139, 0.5593], [0.4789, 0.5557], [0.4784, 0.5469], [0.4134, 0.5504]]}, {"a": "Kireç taşı", "l": ["ST-01", "Duvar, Sabit mobilya, Mobilya", "Duvar: 3,30 m²"], "i": 4, "q": [[0.4454, 0.4991], [0.5322, 0.4991], [0.5322, 0.4557], [0.4454, 0.4557]]}, {"a": "Ceviz", "l": ["WD-02", "Sabit mobilya, Duvar"], "i": 5, "q": [[0.4789, 0.5468], [0.6074, 0.5468], [0.6074, 0.5082], [0.4789, 0.5082]]}, {"a": "Mikro beton", "l": ["PL-01", "Döşeme", "20,16 m²"], "i": 6, "q": [[0.3929, 0.5178], [0.4421, 0.5205], [0.4464, 0.4439], [0.3971, 0.4411]]}, {"a": "Tebeşir beyazı boya", "l": ["PT-01", "Duvar, Tavan", "53,57 m²"], "i": 7, "q": [[0.5201, 0.5185], [0.569, 0.5196], [0.5707, 0.4435], [0.5218, 0.4424]]}]}]},V=D.v,S=D.say,N=V.length;
+document.documentElement.classList.add("js");
+const $=i=>document.getElementById(i),az=matchMedia("(prefers-reduced-motion:reduce)");
+const kay=$("kaydir"),app=$("app"),kat=[...document.querySelectorAll(".kat")],liste=[...document.querySelectorAll(".liste")];
+const pay=()=>{const c=getComputedStyle($("pay"));return{ust:parseFloat(c.paddingTop)||0,sag:parseFloat(c.paddingRight)||0,alt:parseFloat(c.paddingBottom)||0,sol:parseFloat(c.paddingLeft)||0}};
+const en=()=>kay.getBoundingClientRect().width||1; // clientWidth is rounded: on the fourth option that was two pixels
+let hedef=null,p=0,sec=null,secim=-1,son=-1;
+let EN=0;
+
+// While it moves, the option is the one it goes to
+const simdi=()=>hedef??Math.max(0,Math.min(N-1,Math.round(p)));
+
+// Where the board's picture lies: the samples fill the free part, and none is cut
+function yerlestir(){
+ const P=pay();$("not").style.bottom=$("cubuk").offsetHeight+8+"px";
+ kat.forEach((k,i)=>{
+  const b=k.querySelector(".pano"),w=b.clientWidth-P.sag,h=b.clientHeight,yatay=w<app.clientWidth*.75,alt=$("cubuk").offsetHeight,q=V[i].n.flatMap(n=>n.q),X=q.map(a=>a[0]),Y=q.map(a=>a[1]);
+  const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),bos=yatay?w*.09:18,H=h-alt-(yatay?30:22);
+  const s=Math.max(40,Math.min((w-2*bos)/(x1-x0),(H-2*bos)/(y1-y0))),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const Y0=Math.max(H/2,Math.min(H-bos/2-(y1-cy)*s,h-s*(1-cy)));
+  const r={s,x:w/2-cx*s,y:Y0-cy*s},e=b.querySelector("img");b.r=r;b.querySelector("canvas").v=0;
+  Object.assign(e.style,{width:s+"px",height:s+"px",left:r.x+"px",top:r.y+"px"});
+  const az=r.x>0||r.y>0||r.x+s<b.clientWidth||r.y+s<h;e.classList.toggle("kisa",az);if(az)zemin(b,e,r)
+ })
+}
+
+// Past the picture its own edge goes on: drawn very small, so that it comes out as soft light and not as streaks
+function zemin(b,e,r){
+ if(!e.naturalWidth){e.addEventListener("load",()=>yerlestir(),{once:true});return}
+ const c=b.querySelector(".zemin")||b.appendChild(Object.assign(document.createElement("canvas"),{className:"zemin"})),k=16,n=24;
+ if(!e.kucuk){let q=e,z=384;for(;z>=n;z/=2){const a=document.createElement("canvas");a.width=a.height=z;a.getContext("2d").drawImage(q,0,0,z,z);q=a}e.kucuk=q}
+ const W=c.width=Math.ceil(b.clientWidth/k),H=c.height=Math.ceil(b.clientHeight/k),x=r.x/k,y=r.y/k,s=r.s/k,g=c.getContext("2d");
+ const X=[[0,1,0,x],[1,n-2,x,s],[n-1,1,x+s,W-x-s]],Y=[[0,1,0,y],[1,n-2,y,s],[n-1,1,y+s,H-y-s]];
+ for(const[a,A,u,U]of X)for(const[d,B,v,Z]of Y)if(U>0&&Z>0)g.drawImage(e.kucuk,a,d,A,B,u-.5,v-.5,U+1,Z+1)
+}
+
+// The room stands still; the new finishes open from the line under the finger
+function ciz(){
+ if(Math.abs(en()-EN)>.5)return; // turned or zoomed: the browser's place counts again once the page is laid out
+ p=Math.max(0,Math.min(N-1,kay.scrollLeft/en())); // a phone lets it be pulled past its end
+ kat.forEach((k,i)=>{const a=i?Math.max(0,Math.min(1,i-p)):0;k.style.clipPath=a?`inset(0 0 0 ${a*100}%)`:"none";k.style.visibility=a>=1?"hidden":"visible"});
+ const f=p-Math.floor(p),ara=f>.004&&f<.996,oyn=ara||hedef!=null;
+ $("cizgi").style.opacity=ara?1:0;$("cizgi").style.left=(1-f)*100+"%";
+ if(oyn){$("et").classList.remove("ac");kat.forEach(k=>k.classList.remove("sec"))}
+ const i=simdi();
+ if(i!==son){const ilk=son<0;son=i;liste.forEach((l,j)=>l.hidden=j!==i);$("geri").disabled=!i;$("ileri").disabled=i===N-1;dugme();if(!ilk){$("duyuru").textContent=V[i].ad;setTimeout(()=>{if($("not").dataset.t==="hint")soyle("")},2500)}}
+ if(!oyn)boya()
+}
+function otur(i){hedef=null;EN=en();kay.scrollLeft=i*en();kay.style.scrollSnapType="";ciz()}
+let tur=0;
+function git(i,yumusak=true){
+ i=Math.max(0,Math.min(N-1,i));
+ if(!yumusak||az.matches)return otur(i);
+ hedef=i;kay.style.scrollSnapType="none";const s0=kay.scrollLeft,t0=performance.now(),sira=++tur;
+ const adim=()=>{if(sira!==tur||hedef==null)return;const u=Math.min(1,(performance.now()-t0)/520);if(u>=1)return otur(i);kay.scrollLeft=s0+(i*en()-s0)*(1-(1-u)**3);requestAnimationFrame(adim)};
+ ciz();requestAnimationFrame(adim);setTimeout(()=>{if(sira===tur&&hedef!=null)otur(i)},700)
+}
+for(const x of["pointerdown","touchstart","wheel"])kay.addEventListener(x,()=>{if(hedef!=null)otur(hedef)},{capture:true,passive:true});
+
+// The choice, and its way back to the designer: the phone's own share sheet, else copied to paste in a message
+const TIK='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" style="display:inline-block;vertical-align:-3px;margin:0 8px 0 0"><path d="m3.5 10.5 4.5 4.5 8.5-10"/></svg>';
+function dugme(){
+ const v=secim===simdi(),b=$("sec");b.classList.toggle("ok",v);b.innerHTML=v?TIK:"";b.append(v?S.send:S.choose);
+ if(secim>=0&&!v)soyle(S.yours.replace("{v}",()=>V[secim].ad));else if(v)soyle("Blender'da Material Board Kit ile yapıldı");else if($("not").dataset.t!=="hint")soyle("")
+}
+function soyle(t){$("not").firstChild.textContent=t;$("not").classList.toggle("ac",!!t);delete $("not").dataset.t}
+$("sec").onclick=()=>{const i=simdi();if(secim!==i){secim=i;return dugme()}location.href="https://grainandgrid.gumroad.com/"};
+
+// object-fit: cover, reckoned: a point on the screen and in the picture
+function kapla(o,m){const w=o.clientWidth,h=o.clientHeight,s=Math.max(w/m.w,h/m.h);return{s,x:(w-m.w*s)*OX,y:(h-m.h*s)*OY}}
+// The screen cuts the picture's sides: a sample whose place is outside the cut brings it in, and the room goes back with the choice
+let OX=.5,OY=.54;
+function bakis(x,y){if(x===OX&&y===OY)return;OX=x;OY=y;app.style.setProperty("--ox",x*100+"%");app.style.setProperty("--oy",y*100+"%")}
+function goster(o,m,v){
+ const s=Math.max(o.clientWidth/m.w,o.clientHeight/m.h),X=new Float64Array(m.w+1),Y=new Float64Array(m.h+1);
+ for(let y=0,j=0;y<m.h;y++)for(let x=0;x<m.w;x++,j++)if(m.d[j]===v){X[x+1]++;Y[y+1]++}
+ const yer=(T,boy,simdiki)=>{
+  const n=T.length-1,L=Math.floor(boy),son=n-L;if(son<2)return simdiki;
+  for(let i=0;i<n;i++)T[i+1]+=T[i];
+  const g=a=>T[a+L]-T[a],a0=Math.round(son*simdiki);let en=0;for(let a=0;a<=son;a++)en=Math.max(en,g(a));
+  if(g(a0)>=en*.3)return simdiki;
+  for(let d=1;d<=son;d++)for(const a of[a0-d,a0+d])if(a>=0&&a<=son&&g(a)>=en*.9)return a/son;
+  return simdiki
+ };
+ bakis(yer(X,o.clientWidth/s,OX),yer(Y,o.clientHeight/s,OY))
+}
+function yuzey(i,o,x,y){ // a handle or a thin shelf is caught by a finger beside it
+ const m=V[i].m;if(!m)return 0;
+ const k=kapla(o,m),X=(x-k.x)/k.s,Y=(y-k.y)/k.s,oku=(a,b)=>{a=Math.round(a);b=Math.round(b);return a<0||b<0||a>=m.w||b>=m.h?0:m.d[b*m.w+a]};
+ const orta=oku(X,Y);if(orta&&m.pay[orta]<.012)return orta;
+ for(const r of[5,9])for(let t=0;t<16;t++){const v=oku(X+Math.cos(t*Math.PI/8)*r/k.s,Y+Math.sin(t*Math.PI/8)*r/k.s);if(v&&m.pay[v]<.012)return v}
+ return orta
+}
+function ic(q,x,y){let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c){if(s&&c>0!==s>0)return false;s=c}}return true}
+
+kay.addEventListener("click",e=>{
+ const i=simdi(),k=kat[i],O=k.querySelector(".oda"),o=O.getBoundingClientRect(),b=k.querySelector(".pano"),B=b.getBoundingClientRect();let yeni=null;
+ if($("not").dataset.t==="hint")soyle("");
+ if(e.clientX<o.right&&e.clientY<o.bottom){
+  const v=yuzey(i,O,e.clientX-o.left,e.clientY-o.top);if(v)yeni={v,oda:[(e.clientX-o.left)/o.width,(e.clientY-o.top)/o.height]}
+ }else{
+  const n=V[i].n.find(n=>ic(n.q,(e.clientX-B.left-b.r.x)/b.r.s,(e.clientY-B.top-b.r.y)/b.r.s));if(n)yeni={v:n.i,n}
+ }
+ sec=yeni&&sec&&yeni.v===sec.v&&sec.o===i&&!yeni.oda===!sec.oda?null:yeni;if(sec)sec.o=i;boya()
+});
+
+function boya(){
+ const i=simdi(),k=kat[i];if(sec&&sec.o!==i)sec=null;
+ const m=V[i].m;kat.forEach(x=>x.classList.toggle("sec",!!sec&&x===k));$("et").classList.toggle("ac",!!sec);
+ if(!sec)bakis(.5,.54);
+ if(!sec||!m)return;
+ if(!sec.oda)goster(k.querySelector(".oda"),m,sec.v);
+ const n=sec.n||V[i].n.find(n=>n.i===sec.v),o=k.querySelector(".oda"),c=o.querySelector("canvas"),G=[24,24,26,86];
+ if(c.v!==sec.v){ // the room steps back a little, all but this finish
+  c.v=sec.v;c.width=m.w;c.height=m.h;const g=c.getContext("2d"),im=g.createImageData(m.w,m.h),d=im.data;
+  kat.forEach(x=>{const y=x.querySelector(".oda canvas");if(y!==c&&y.v){y.v=0;y.width=y.height=0}});
+  const W=m.w,L=m.d.length,v=sec.v,M=m.d;
+  for(let j=0,q=0;j<L;j++,q+=4){ // the edge is softened over three pixels
+   const a=M[j]!==v;let t=a?9:0;
+   if(j>W&&j<L-W-1&&(M[j-1]!==v!==a||M[j+1]!==v!==a||M[j-W]!==v!==a||M[j+W]!==v!==a)){t=0;for(let y=-W;y<=W;y+=W)for(let x=-1;x<2;x++)if(M[j+y+x]!==v)t++}
+   if(t){d[q]=G[0];d[q+1]=G[1];d[q+2]=G[2];d[q+3]=G[3]*t/9}
+  }
+  g.putImageData(im,0,0)
+ }
+ const b=k.querySelector(".pano"),pc=b.querySelector("canvas"),ayni=V[i].n.filter(x=>x.i===sec.v);
+ if(pc.v!==sec.v){
+  const z=Math.min(2,devicePixelRatio||1),r=b.r;pc.v=sec.v;pc.width=b.clientWidth*z;pc.height=b.clientHeight*z;const g=pc.getContext("2d"),yol=q=>{q.forEach((a,j)=>g[j?"lineTo":"moveTo"]((r.x+a[0]*r.s)*z,(r.y+a[1]*r.s)*z));g.closePath()};
+  g.fillStyle="rgb(24 24 26/.34)";g.fillRect(0,0,pc.width,pc.height);
+  // from the lowest sample up: the picked one is cleared, one that lies on it is dimmed again
+  [...V[i].n].reverse().forEach(x=>{const a=x.i===sec.v;g.globalCompositeOperation="destination-out";g.beginPath();yol(x.q);g.fillStyle="#000";g.fill();if(!a){g.globalCompositeOperation="source-over";g.fillStyle="rgb(24 24 26/.34)";g.fill()}})
+ }
+ const A=app.getBoundingClientRect(),R=(sec.oda?o:b).getBoundingClientRect();let x,y;
+ if(sec.oda){x=R.left-A.left+sec.oda[0]*R.width;y=R.top-A.top+sec.oda[1]*R.height}
+ else{const u=n||ayni[0];x=R.left-A.left+b.r.x+b.r.s*u.q.reduce((t,a)=>t+a[0],0)/4;y=R.top-A.top+b.r.y+b.r.s*u.q.reduce((t,a)=>t+a[1],0)/4}
+ const K=$("kart"),B1=document.createElement("b");B1.textContent=n.a;K.replaceChildren(B1,...n.l.map(t=>{const s=document.createElement("span");s.textContent=t;return s}));
+ const P=pay(),w=K.offsetWidth,h=K.offsetHeight,X=Math.max(12+P.sol,Math.min(A.width-w-12-P.sag,x-w/2)),H2=k.querySelector("h2"),T=H2&&H2.getBoundingClientRect(),yan=T&&X+w>T.left-A.left-8&&X<T.right-A.left+8,tb=yan?T.bottom-A.top+6:0,ust=y-h-18;
+ const alti=Math.max(y+18,tb),Y=ust<Math.max(12+P.ust,tb)&&alti+h<A.height-12?alti:ust;
+ $("nokta").style.cssText=`left:${x}px;top:${y}px`;K.style.left=X+"px";K.style.top=Math.max(12+P.ust,Math.min(A.height-h-12-P.alt,Y))+"px";
+ $("duyuru").textContent=[n.a,...n.l].join(", ")
+}
+
+$("geri").onclick=()=>git(simdi()-1);$("ileri").onclick=()=>git(simdi()+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();git(simdi()+(e.key==="ArrowRight"?1:-1))}else if(e.key==="Escape"){sec=null;boya()}});
+kay.addEventListener("scroll",ciz,{passive:true});
+// Dragging with a mouse; a finger has the browser's own
+let bas=null;
+kay.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&!e.button)bas={x:e.clientX,s:kay.scrollLeft,o:0}});
+addEventListener("pointermove",e=>{if(!bas)return;const d=e.clientX-bas.x;if(!bas.o&&Math.abs(d)<6)return;bas.o=1;kay.style.scrollSnapType="none";kay.scrollLeft=bas.s-d});
+addEventListener("pointerup",e=>{if(!bas)return;const b=bas,d=e.clientX-b.x;bas=null;if(!b.o)return;const yut=x=>x.stopPropagation();addEventListener("click",yut,{capture:true,once:true});setTimeout(()=>removeEventListener("click",yut,true),60);
+ const i0=Math.round(b.s/en());git(Math.abs(d)>kay.clientWidth*.12?i0-Math.sign(d):i0)});
+
+// Which finish is where: the numbers are read from the picture itself. Through a canvas a browser that guards against
+// fingerprints changes them, and ten of them at once are more than a phone gives a page; that way is for an old browser only
+async function oku(v){
+ let w,h,d;
+ try{
+  const B=new Uint8Array(await(await fetch(v.mask)).arrayBuffer()),I=new DataView(B.buffer),Z=[];w=I.getUint32(16);h=I.getUint32(20);
+  for(let o=8;o<B.length;){const n=I.getUint32(o);if(I.getUint32(o+4)===0x49444154)Z.push(B.subarray(o+8,o+8+n));o+=n+12} // IDAT
+  const R=new Uint8Array(await new Response(new Blob(Z).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+  if(R.length!==h*(w+1))throw 0;
+  d=new Uint8Array(w*h);for(let y=0,j=0,q=0;y<h;y++){if(R[q++]!==2)throw 0;for(let x=0;x<w;x++,j++)d[j]=y?R[q++]+d[j-w]:R[q++]} // each row is its difference from the one above
+ }catch{
+  const im=new Image;im.src=v.mask;await im.decode();const c=document.createElement("canvas");w=c.width=im.width;h=c.height=im.height;
+  const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0);const q=g.getImageData(0,0,w,h).data;d=new Uint8Array(w*h);for(let j=0;j<d.length;j++)d[j]=q[j*4];c.width=c.height=0
+ }
+ const pay=new Float32Array(256);for(let j=0;j<d.length;j++)pay[d[j]=Math.round(d[j]/D.step)]++;
+ v.m={w,h,d,pay:pay.map(x=>x/d.length)};delete v.mask
+}
+new ResizeObserver(()=>{const i=simdi();yerlestir();otur(i)}).observe(app);
+// Looked at closer with two fingers: one finger then moves the picture, not the options
+const G=window.visualViewport;G?.addEventListener("resize",()=>kay.classList.toggle("yakin",G.scale>1.02));
+yerlestir();EN=en();ciz();
+Promise.all([(async()=>{for(const v of V)await oku(v).catch(()=>0)})(),...[...document.querySelectorAll(".kat img")].map(i=>i.decode().catch(()=>0))]).then(()=>{
+ if(kay.scrollLeft||sec||secim>=0)return;
+ soyle(S.hint);$("not").dataset.t="hint";
+ if(az.matches||N<2)return;
+ // Once: the next option looks in from the side and goes back
+ kay.style.scrollSnapType="none";const t0=performance.now();let dur=0;for(const x of["pointerdown","touchstart","wheel","keydown","click"])addEventListener(x,()=>{dur=1},{once:true,capture:true});
+ const w=en();requestAnimationFrame(function f(t){if(dur||hedef!=null){if(hedef==null&&!bas?.o)kay.style.scrollSnapType="";return}const u=Math.min(1,Math.max(0,(t-t0-500)/1500));kay.scrollLeft=w*.3*Math.sin(Math.PI*u)**2;if(u<1)requestAnimationFrame(f);else{kay.scrollLeft=0;kay.style.scrollSnapType=""}})
+});
+}
+</script></body></html>
