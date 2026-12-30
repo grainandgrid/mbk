@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Light this kitchen | Grain &amp; Grid</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="description" content="Light a kitchen with one tap. Dim each layer and watch the lux change on the worktop, the island and the floor.">
+<link rel="canonical" href="https://grainandgrid.github.io/mbk/light/"><link rel="alternate" hreflang="en" href="https://grainandgrid.github.io/mbk/light/"><link rel="alternate" hreflang="tr" href="https://grainandgrid.github.io/mbk/isik/"><meta property="og:type" content="website"><meta property="og:url" content="https://grainandgrid.github.io/mbk/light/"><meta property="og:title" content="Light this kitchen | Grain &amp; Grid"><meta property="og:description" content="Light a kitchen with one tap. Dim each layer and watch the lux change on the worktop, the island and the floor."><meta property="og:image" content="https://grainandgrid.github.io/mbk/light/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(plex_1.woff)}@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(plex_2.woff)}
+:root{color-scheme:light;--ink:#343840;--soft:#58606e;--paper:#f4f3f0;--line:#c9cbd0;--cobalt:#2a4fe0;--alt:env(safe-area-inset-bottom,0px);--ust:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 Plex,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+#app{height:100vh;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#oda{position:relative;overflow:hidden;background:#12151c;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#oda canvas,#oda img{position:absolute;inset:0;width:100%;height:100%}
+#oda img{object-fit:cover}
+#eski{opacity:0;pointer-events:none}
+#ad{position:absolute;left:18px;right:18px;top:calc(12px + var(--ust));margin:0;font-weight:500;font-size:clamp(27px,7.6vw,36px);line-height:1.08;letter-spacing:-.01em;color:#fff;transition:color .6s;pointer-events:none}
+.gun #ad{color:#1c1e22}
+.et{position:absolute;transform:translate(-50%,-100%);background:var(--paper);border-radius:4px;padding:5px 9px;font-size:13px;line-height:1.25;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.et b{font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.et:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:var(--paper)}
+.et i{font-style:normal;color:var(--soft)}
+.et.tamam i{color:var(--cobalt)}
+.acik .et,.harita #nokta.var{opacity:1}.harita .et{opacity:0}#nokta{opacity:0}
+.ok{position:absolute;top:calc(8px + var(--ust));width:44px;height:44px;display:none;align-items:center;justify-content:center;color:#fff;background:#1c1e2266}
+.ok svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+#geri{right:62px;border-radius:4px 0 0 4px}#ileri{right:17px;border-radius:0 4px 4px 0}
+.acik .ok{display:flex}
+#not{position:absolute;left:18px;right:18px;bottom:12px;text-align:center;font-size:14px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .4s}
+#not span{display:inline-block;background:#1c1e22d9;color:#fff;border-radius:4px;padding:7px 11px}
+#not.var{opacity:1}
+#alt{padding:12px 16px calc(12px + var(--alt));display:grid;gap:10px}
+.dugme{display:flex;align-items:center;justify-content:center;height:52px;border-radius:4px;background:var(--cobalt);color:#fff;font-weight:500;font-size:17px;text-decoration:none;width:100%}
+#saat{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+#saat button{height:44px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+#saat [aria-pressed=true]{color:var(--ink);font-weight:500;border-color:var(--cobalt)}
+#sira{display:flex;align-items:center;gap:6px;min-height:44px}
+#top{flex:1;font-variant-numeric:tabular-nums}
+#top b{font-weight:500;font-size:20px}
+#top span{color:var(--soft)}
+#sira button{height:44px;padding:0 10px;color:var(--cobalt);font-weight:500}
+#sira [aria-pressed=true],#sira [aria-expanded=true]{background:#2a4fe01a;border-radius:4px}
+#ayar{display:none;gap:0}
+.satir{display:grid;grid-template-columns:92px 1fr 58px;align-items:center;gap:10px;height:40px}
+.satir output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+input[type=range]:disabled{opacity:.35}
+#lej{display:none;grid-template-columns:repeat(9,1fr);font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+#lej span{display:block;border-top:8px solid;padding-top:2px;text-align:right;transform:none}
+.harita #lej{display:grid}
+#kaynak{display:none;margin:0;font-size:13px;color:var(--soft)}
+#alt .lit{display:none}.acik #alt #saat{display:grid}.acik #alt #sira,.acik #alt #git{display:flex}.acik #yak{display:none}
+.acik.ayarli #ayar{display:grid}
+@media (max-aspect-ratio:1/1){.acik.ayarli #alt #git{display:none}}
+@media (min-aspect-ratio:1/1){
+ #app{grid-template:minmax(0,1fr)/minmax(0,1fr) 340px}
+ #alt{padding:24px;align-content:end;gap:16px}
+ #ad{font-size:40px;left:28px;top:22px}.ok{top:22px}#geri{right:73px}#ileri{right:28px}
+ #ayarla{display:none}.acik #ayar{display:grid}.acik #kaynak{display:block}
+}
+@media (min-aspect-ratio:1/1) and (max-height:480px){#app{grid-template-columns:minmax(0,1fr) 300px}#alt{padding:10px 14px;gap:6px;overflow:auto;align-content:start}.acik #kaynak{display:none}#ad{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="app">
+<div id="oda"><img src="ilk.jpg" alt="A kitchen in the evening"><canvas id="tuval"></canvas><canvas id="eski"></canvas>
+<h1 id="ad" aria-live="polite">Evening, no lamps</h1>
+<div class="et" id="cook"></div><div class="et" id="eat"></div><div class="et" id="walk"></div><div class="et" id="nokta"></div>
+<button class="ok" id="geri" aria-label="Previous finish"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="ok" id="ileri" aria-label="Next finish"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="not" role="status"><span></span></div></div>
+<div id="alt">
+<button class="dugme" id="yak">Light this kitchen</button>
+<div id="saat" class="lit" role="group" aria-label="Time of day"></div>
+<div id="sira" class="lit"><div id="top"></div><button id="harita" aria-pressed="false">Light map</button><button id="ayarla" aria-expanded="false" aria-controls="ayar">Adjust</button></div>
+<div id="lej" aria-hidden="true"></div>
+<div id="ayar"></div>
+<p id="kaynak">Measured with Lighting Scheme Kit for Blender. A tick marks the usual aim for homes (IES). Finishes by Material Board Kit.</p>
+<a class="dugme lit" id="git" href="https://grainandgrid.gumroad.com/l/lighting-scheme-kit">Light your own room</a>
+</div></div>
+<script>
+const S={"dil": "en", "kapali": "Evening, no lamps", "ad": ["Oak", "Ink blue", "Walnut"], "cook": "Worktop", "eat": "Island", "walk": "Floor", "hedef": "aim", "yok": "off", "lambasiz": "Lamps off", "sicak": "Colour", "anlar": {"day": "Day", "evening": "Evening", "dinner": "Dinner", "late": "Late"}, "kat": {"general": "General", "task": "Task", "accent": "Accent", "lamps": "Pendants"}, "hata": "This finish could not be loaded", "ipucu": "Dim a layer, or swipe to change the finish", "gunnot": "Lamps are off. The numbers are for a cloudy day.", "degisti": "New finish, new light plan: {b} lm, was {a}", "oku": "Tap the floor or a top to read its lux"},KOK="",$=i=>document.getElementById(i),A=100,ANLAR=["day","evening","dinner","late"],YER=["cook","eat","walk"];
+const BANT=[5,10,20,50,100,200,500,1000],RENK=["121f42","1d3d6a","1d5d84","14808f","299f89","76ba6f","c5d05b","ffde5b","ff9d43"];
+const yavas=matchMedia("(prefers-reduced-motion:reduce)").matches,mix=(a,b,t)=>a+(b-a)*t;
+let V,oda=0,an="evening",acik=false,harita=false,el=[1,1,1,1],K=3000,Kel=false,simdi=null,gl,P,U={},T={},resim={},bekle;
+const VS="attribute vec2 a;varying vec2 v;uniform vec4 u_k;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5)*u_k.xy+u_k.zw;gl_Position=vec4(a,0,1);}";
+const FS=`precision highp float;varying vec2 v;uniform sampler2D l0,l1,l2,l3,dusk,day,lut,iz,karo;
+uniform vec4 top,dim;uniform vec2 dis,ton;uniform vec3 tint,ab;uniform float harita;
+vec3 ac(sampler2D s,float m){return (exp2(texture2D(s,v).rgb*log2(${A}.+1.))-1.)*m/${A}.;}
+vec3 dilim(vec3 t,float an,float b){return texture2D(lut,vec2((b*32.+t.r*31.+.5)/1024.,(an*32.+(1.-t.g)*31.+.5)/128.)).rgb;}
+vec3 bak(vec3 t,float an){float b=t.b*31.,f=min(floor(b),30.);return mix(dilim(t,an,f),dilim(t,an,f+1.),b-f);}
+void main(){vec3 x=(ac(l0,top.x)*dim.x+ac(l1,top.y)*dim.y+ac(l2,top.z)*dim.z+ac(l3,top.w)*dim.w)*tint+ac(dusk,dis.x)*ton.x+ac(day,dis.y)*ton.y;
+x*=exp2(ab.z);vec3 t=clamp((log2(max(x,0.)+exp2(-10.))+10.)/16.,0.,1.);vec3 c=mix(bak(t,ab.x),bak(t,ab.y),fract(ab.y)>=0.?U_M:0.);
+if(harita>0.){float g=dot(c,vec3(.2126,.7152,.0722)),i=floor(texture2D(iz,v).r*255.+.5);vec3 h=i>0.?texture2D(karo,vec2((i+.5)/256.,.5)).rgb*(.72+.4*g):vec3(g*.62+.06);c=mix(c,h,harita);}
+c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;gl_FragColor=vec4(c,1);}`.replace("fract(ab.y)>=0.?U_M:0.","gecis").replace("uniform float harita;","uniform float harita,gecis;");
+function kur(){
+ gl=$("tuval").getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl||gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)<9)return false;
+ P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(h));return false}gl.attachShader(P,h)}
+ gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return false;gl.useProgram(P);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,"a");gl.vertexAttribPointer(gl.getAttribLocation(P,"a"),2,gl.FLOAT,false,0,0);
+ ["l0","l1","l2","l3","dusk","day","lut","iz","karo"].forEach((n,i)=>gl.uniform1i(gl.getUniformLocation(P,n),i));
+ for(const n of["u_k","top","dim","dis","ton","tint","ab","harita","gecis"])U[n]=gl.getUniformLocation(P,n);T={};return true}
+function doku(i,im,yakin){gl.activeTexture(gl.TEXTURE0+i);if(!T[i])T[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T[i]);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ im.width===undefined||im.data?gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,256,1,0,gl.RGB,gl.UNSIGNED_BYTE,im.data):gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+ const f=yakin?gl.NEAREST:gl.LINEAR;for(const[k,d]of[["MIN_FILTER",f],["MAG_FILTER",f],["WRAP_S",gl.CLAMP_TO_EDGE],["WRAP_T",gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,gl["TEXTURE_"+k],d)}
+const getir=ad=>resim[ad]||(resim[ad]=new Promise((o,h)=>{const i=new Image;i.onload=()=>o(i);i.onerror=()=>{delete resim[ad];h(Error(ad))};i.src=KOK+ad}));
+const adlar=r=>[...V.rooms[r].layers,"dusk","day"].map(n=>`${r}_${n}.webp`).concat(`${r}_iz.png`);
+async function koy(r){const im=await Promise.all(adlar(r).map(getir));return()=>{im.slice(0,6).forEach((x,i)=>doku(i,x));doku(7,im[6],true)}}
+const renk=k=>{const a=Math.max(2200,Math.min(4000,k)),i=Math.min(3900,Math.floor(a/100)*100),t=(a-i)/100;return V.tint[i].map((v,n)=>mix(v,V.tint[i+100][n],t))};
+// what the state asks for: each layer's level, dusk, day, lamp colour, exposure and view
+function hedef(){const R=V.rooms[oda],M=R.moods[an],E=R.moods.evening,g=an==="day"?1:0;
+ if(!acik)return{d:[0,0,0,0],dusk:1,day:0,K:3000,ev:E.ev-.2,a:1};
+ const d=M.dims.map((v,i)=>v*el[i]);let ev=M.ev;
+ if(!g){const s=x=>R.layers.reduce((t,l,i)=>t+R.power[l]*x[i],0)+1e-4;ev=mix(E.ev,M.ev,.6)+Math.max(-.8,Math.min(.8,.4*Math.log2(s(M.dims)/s(d))))}
+ return{d,dusk:g?0:M.dusk,day:g,K,ev,a:ANLAR.indexOf(an)}}
+let akis=null;
+function gec(ms,adim){const s=simdi||hedef(),h=hedef();$("nokta").classList.remove("var");cancelAnimationFrame(akis);yaz();if(yavas)ms=0;const t0=performance.now(),e=t=>t<0?0:t>1?1:t*t*(3-2*t);
+ (function kare(n){const q=ms?Math.min(1,(n-t0)/ms):1,t=e(q);simdi={d:h.d.map((v,i)=>mix(s.d[i],v,adim?e(q*2.2-[.9,0,.5,1.2][i]):t)),dusk:mix(s.dusk,h.dusk,t),day:mix(s.day,h.day,t),K:mix(s.K,h.K,t),ev:mix(s.ev,h.ev,t),a0:s.a,a:h.a,t,h:mix(s.h||0,harita?1:0,t)};
+  ciz();if(q<1)akis=requestAnimationFrame(kare)})(t0)}
+function ciz(){const c=$("tuval"),b=$("oda").getBoundingClientRect(),o=Math.min(2,devicePixelRatio||1,1600/Math.max(b.width,b.height)),w=Math.round(b.width*o),h=Math.round(b.height*o);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const R=V.rooms[oda],s=simdi,k=kadraj();gl.viewport(0,0,w,h);gl.uniform4f(U.u_k,k.w,k.h,k.x,k.y);gl.uniform4fv(U.top,R.layers.map(l=>R.top[l]));gl.uniform4fv(U.dim,s.d);gl.uniform2f(U.dis,R.top.dusk,R.top.day);gl.uniform2f(U.ton,s.dusk,s.day);
+ gl.uniform3fv(U.tint,renk(s.K));gl.uniform3f(U.ab,s.a0??s.a,s.a,s.ev);gl.uniform1f(U.gecis,s.t??1);gl.uniform1f(U.harita,s.h||0);gl.drawArrays(gl.TRIANGLES,0,3)}
+// object-fit: cover for a square picture, held at (.5,.52)
+function kadraj(){const b=$("oda").getBoundingClientRect(),m=Math.max(b.width,b.height),w=b.width/m,h=b.height/m;return{w,h,x:(1-w)*.5,y:(1-h)*.56}}
+const iki=v=>v<100?Math.round(v):v<1000?Math.round(v/10)*10:Math.round(v/100)*100,sayi=v=>v.toLocaleString(S.dil);
+function yaz(){const R=V.rooms[oda],M=R.moods[an],d=acik?hedef().d:[0,0,0,0],g=an==="day",k=kadraj(),q=$("oda").getBoundingClientRect(),kutu=[];
+ for(const y of YER){const p=R.places[y],lx=d.reduce((t,v,i)=>t+v*p.lux[i],0)+(g?p.lux[4]:0),e=$(y),hedefli=M.aims.includes(y),tam=iki(lx)>=iki(p.aim);
+  e.innerHTML=`${S[y]} <b>${sayi(iki(lx))}</b> lx${hedefli?` <i>${tam?"✓":S.hedef+" "+iki(p.aim)}</i>`:""}`;e.classList.toggle("tamam",hedefli&&tam);
+  const w=e.offsetWidth/2+8;let x=(p.at[0]-k.x)/k.w*q.width,Y=(p.at[1]-k.y)/k.h*q.height-14;x=Math.max(w,Math.min(q.width-w,x));Y=Math.max(90,Math.min(q.height-26,Y));
+  for(const z of kutu)if(Math.abs(z.x-x)<z.w+w-10&&Math.abs(z.y-Y)<40)Y=z.y+46;kutu.push({x,y:Y,w});e.style.left=x+"px";e.style.top=Y+"px"}
+ const lm=d.reduce((t,v,i)=>t+v*R.lumens[R.layers[i]],0);$("top").innerHTML=g?`<span>${S.lambasiz}</span>`:`<b>${sayi(Math.round(lm/10)*10)}</b> <span>lm · ${K} K</span>`;
+ document.body.classList.toggle("gun",g&&!harita&&acik);$("ad").textContent=acik?S.ad[oda]:S.kapali;
+ for(const b of $("saat").children)b.setAttribute("aria-pressed",b.dataset.a===an);
+ R.layers.forEach((l,i)=>{const r=$("k_"+l);r.value=Math.round(el[i]*100);r.disabled=g||M.dims[i]===0;r.style.setProperty("--p",r.value/1.5+"%");$("o_"+l).textContent=r.disabled?S.yok:r.value+" %"});
+ const r=$("k_K");r.value=K;r.disabled=g;r.style.setProperty("--p",(K-2200)/18+"%");$("o_K").textContent=g?S.yok:K+" K";
+ if(harita){const c=new Uint8Array(768);R.tiles.forEach((t,i)=>{const lx=d.reduce((s,v,j)=>s+v*t[j],0)+(g?t[4]:0);let b=0;while(b<8&&lx>=BANT[b])b++;for(let j=0;j<3;j++)c[(i+1)*3+j]=parseInt(RENK[b].slice(j*2,j*2+2),16)});doku(8,{data:c},true)}}
+function soyle(t,ms=5200){clearTimeout(bekle);const n=$("not");if(!t)return n.classList.remove("var");n.firstChild.textContent=t;n.classList.add("var");bekle=setTimeout(()=>n.classList.remove("var"),ms)}
+let mesgul=false,izler={};
+async function dokun(e){const im=await getir(oda+"_iz.png"),w=im.width;if(!izler[oda]){const c=document.createElement("canvas");c.width=c.height=w;const x=c.getContext("2d");x.drawImage(im,0,0);izler[oda]=x.getImageData(0,0,w,w).data}
+ const b=$("oda").getBoundingClientRect(),k=kadraj(),x=e.clientX-b.left,y=e.clientY-b.top,i=izler[oda][(Math.floor((y/b.height*k.h+k.y)*w)*w+Math.floor((x/b.width*k.w+k.x)*w))*4],n=$("nokta");
+ if(!i)return n.classList.remove("var");const T=V.rooms[oda].tiles[i-1],lx=hedef().d.reduce((s,v,j)=>s+v*T[j],0)+(an==="day"?T[4]:0);n.innerHTML=`<b>${sayi(iki(lx))}</b> lx`;n.style.left=Math.max(40,Math.min(b.width-40,x))+"px";n.style.top=Math.max(60,y-14)+"px";n.classList.add("var")}
+async function gez(y){if(!acik||mesgul)return;mesgul=true;const r=(oda+y+3)%3;try{const b=await koy(r),e=$("eski"),c=$("tuval"),L0=lumen();e.width=c.width;e.height=c.height;e.getContext("2d").drawImage(c,0,0);e.style.transition="none";e.style.opacity=1;
+  oda=r;b();$("nokta").classList.remove("var");simdi=null;const h=hedef();simdi={...h,a0:h.a,t:1,h:harita?1:0};yaz();ciz();e.offsetWidth;e.style.transition="opacity .45s";e.style.opacity=0;
+  soyle(an==="day"?"":S.degisti.replace("{a}",sayi(L0)).replace("{b}",sayi(lumen())))}catch(x){soyle(S.hata)}mesgul=false}
+const lumen=()=>{const R=V.rooms[oda];return Math.round(hedef().d.reduce((t,v,i)=>t+v*R.lumens[R.layers[i]],0)/10)*10};
+function basla(){
+ $("saat").innerHTML=ANLAR.map(a=>`<button data-a="${a}">${S.anlar[a]}</button>`).join("");$("lej").innerHTML=RENK.map((c,i)=>`<span style="border-color:#${c}">${i<8?BANT[i]:"lx"}</span>`).join("");
+ const L=V.rooms[0].layers;$("ayar").innerHTML=L.map(l=>[l,S.kat[l],0,150,1]).concat([["K",S.sicak,2200,4000,100]]).map(([i,a,b,c,s])=>`<label class="satir"><span>${a}</span><input type="range" id="k_${i}" min="${b}" max="${c}" step="${s}"><output id="o_${i}"></output></label>`).join("");
+ L.forEach((l,i)=>$("k_"+l).oninput=e=>{let v=+e.target.value;if(Math.abs(v-100)<4)v=100;el[i]=v/100;soyle("");gec(120)});$("k_K").oninput=e=>{K=+e.target.value;gec(120)};
+ $("saat").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.a===an)return;an=b.dataset.a;el=[1,1,1,1];K=V.rooms[oda].moods[an].K;gec(900);soyle(an==="day"?S.gunnot:"")};
+ $("harita").onclick=()=>{harita=!harita;$("harita").setAttribute("aria-pressed",harita);document.body.classList.toggle("harita",harita);soyle(harita?S.oku:"");requestAnimationFrame(()=>gec(400))};
+ $("ayarla").onclick=()=>{const a=document.body.classList.toggle("ayarli");$("ayarla").setAttribute("aria-expanded",a);soyle("");yaz();ciz()};
+ $("yak").onclick=()=>{acik=true;document.body.classList.add("acik");yaz();gec(2600,true);setTimeout(()=>soyle(S.ipucu,6500),2700);for(const r of[1,2])adlar(r).forEach(a=>getir(a).catch(()=>{}))};
+ $("geri").onclick=()=>gez(-1);$("ileri").onclick=()=>gez(1);
+ let x0=null;$("oda").onpointerdown=e=>{x0=e.target.closest(".ok")?null:e.clientX};$("oda").onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45)gez(e.clientX<x0?1:-1);else if(x0!==null&&harita)dokun(e);x0=null};
+ addEventListener("keydown",e=>{if(e.target.type==="range")return;if(e.key==="ArrowRight")gez(1);if(e.key==="ArrowLeft")gez(-1)});
+ new ResizeObserver(()=>{if(simdi){yaz();ciz()}}).observe($("oda"));
+ $("tuval").addEventListener("webglcontextlost",e=>e.preventDefault());$("tuval").addEventListener("webglcontextrestored",()=>yukle())}
+async function yukle(){if(!kur())throw Error("webgl");const[b,l]=await Promise.all([koy(oda),getir("lut.png")]);b();doku(6,l);doku(8,{data:new Uint8Array(768)},true);simdi=null;gec(0)}
+(async()=>{try{V=await(await fetch(KOK+"veri.json")).json();basla();await yukle()}catch(e){console.error(e);$("tuval").style.display="none";$("yak").outerHTML=`<a class="dugme" href="${$("git").href}">${$("git").textContent}</a>`}})();
+</script></body></html>
