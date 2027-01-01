@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Blender lumens to watts: free light power converter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="description" content="Type the lumens from the lamp&#x27;s box and get the Power for a Blender point, spot, area or sun light. Shows the lux below the lamp. Free, nothing to install.">
+<link rel="canonical" href="https://grainandgrid.github.io/mbk/lumens/"><link rel="alternate" hreflang="en" href="https://grainandgrid.github.io/mbk/lumens/"><link rel="alternate" hreflang="tr" href="https://grainandgrid.github.io/mbk/lumen/"><link rel="alternate" hreflang="x-default" href="https://grainandgrid.github.io/mbk/lumens/"><meta property="og:type" content="website"><meta property="og:url" content="https://grainandgrid.github.io/mbk/lumens/"><meta property="og:title" content="Blender lumens to watts: free light power converter"><meta property="og:description" content="Type the lumens from the lamp&#x27;s box and get the Power for a Blender point, spot, area or sun light. Shows the lux below the lamp. Free, nothing to install."><meta property="og:image" content="https://grainandgrid.github.io/mbk/lumens/share.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blender lumens to watts", "url": "https://grainandgrid.github.io/mbk/lumens/", "description": "Type the lumens from the lamp's box and get the Power for a Blender point, spot, area or sun light. Shows the lux below the lamp. Free, nothing to install.", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Grain & Grid", "url": "https://grainandgrid.gumroad.com/"}}</script>
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../light/plex_1.woff)}@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(../light/plex_2.woff)}
+:root{color-scheme:light;--ink:#343840;--soft:#58606e;--paper:#f4f3f0;--line:#8b909a;--hair:#c9cbd0;--cobalt:#2a4fe0;--dark:#1c1e22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Plex,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+h1{font-weight:500;font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.015em;margin:0 0 8px}
+h2{font-weight:500;font-size:22px;line-height:1.25;margin:40px 0 8px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--cobalt)}b{font-weight:500}
+.ilk{color:var(--soft);margin-bottom:24px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+#arac{display:grid;gap:20px}
+#tur{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+#tur button{background:none;border:0;border-bottom:3px solid transparent;height:46px;margin-bottom:-1px;padding:0;color:var(--soft)}
+#tur [aria-pressed=true]{color:var(--ink);font-weight:500;border-color:var(--cobalt)}
+.al{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:12px;margin-top:14px}
+.al[hidden]{display:none}
+.al span{color:var(--soft)}
+.kutu{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:#fff;height:46px;padding-right:10px;color:var(--soft)}
+.kutu:focus-within{outline:2px solid var(--cobalt);outline-offset:1px}
+.kutu input{border:0;background:none;outline:0;width:100%;height:100%;padding:0 6px 0 12px;font-size:19px;color:var(--ink);-moz-appearance:textfield}
+.kutu input::-webkit-inner-spin-button{-webkit-appearance:none}
+#sonuc{background:var(--dark);color:#fff;border-radius:4px;padding:18px 20px 14px;display:grid;gap:12px}
+#sonuc small{font-size:15px;color:#c9cbd0;display:block}
+#guc{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#w{font-weight:500;font-size:clamp(46px,13vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#w i{font-style:normal;font-size:.42em;letter-spacing:0;margin-left:.25em}
+#al{background:#fff;color:var(--dark);border:0;border-radius:4px;height:44px;padding:0 18px;font-weight:500}
+#ek{min-height:1.5em;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+svg text{font:15px Plex,system-ui,sans-serif;fill:#fff}
+.tablo{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:680px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--hair);white-space:nowrap}th{font-weight:400;color:var(--soft);font-size:15px}
+td.s,th.s{text-align:right}td button{background:none;border:0;padding:0;color:var(--cobalt);text-decoration:underline;text-align:left;min-height:28px}
+.git{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:4px;background:var(--cobalt);color:#fff;font-weight:500;text-decoration:none;margin-top:4px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--hair);color:var(--soft);font-size:15px}
+@media(min-width:800px){main{padding-top:48px}#arac{grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}}
+</style></head><body><main>
+<h1>Blender lumens to watts</h1><p class="ilk">Type the lumens from the lamp&#x27;s box. Get the Power to type in Blender.</p>
+<div id="arac"><div>
+<div id="tur" role="group" aria-label="Light type"></div>
+<label class="al"><span id="mad">Light output</span><span class="kutu"><input id="lm" type="number" inputmode="decimal" min="0" value="800"><span id="bir">lm</span></span></label>
+<label class="al" id="acik"><span>Beam angle, on the box</span><span class="kutu"><input id="ac" type="number" inputmode="decimal" min="4" max="150" value="36"><span>°</span></span></label>
+<label class="al" id="uzk"><span>Distance to the surface</span><span class="kutu"><input id="uz" type="number" inputmode="decimal" min="0.1" step="0.1" value="2"><span>m</span></span></label>
+</div>
+<div id="sonuc"><div id="guc"><div><small id="ne">Power</small><div id="w" aria-live="polite">4.47<i>W</i></div></div><button id="al">Copy</button></div>
+<div id="ek"></div>
+<svg id="ciz" viewBox="0 0 400 190" role="img" aria-label="Side view, not to scale"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe3b0" stop-opacity=".12"/></linearGradient><radialGradient id="r"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3b0" stop-opacity="0"/></radialGradient><clipPath id="k"><rect width="400" height="160"/></clipPath></defs>
+<g clip-path="url(#k)" id="isik"></g><path d="M0 160.5H400" stroke="#8b909a"/><text id="lx" x="200" y="182" text-anchor="middle"></text></svg>
+<small>Side view, not to scale</small></div></div>
+<h2>Common lamps</h2><p>Press a lamp to load it above.</p><div class="tablo"><table><tr><th>Lamp</th><th>Blender light</th><th class="s">Power</th><th class="s">Spot Size</th></tr><tr><td><button data-t="point" data-l="12">Candle</button></td><td>Point</td><td class="s">0.067 W</td><td class="s"></td></tr><tr><td><button data-t="point" data-l="470">Small bulb, 470 lm</button></td><td>Point</td><td class="s">2.63 W</td><td class="s"></td></tr><tr><td><button data-t="point" data-l="800">Bulb, 800 lm</button></td><td>Point</td><td class="s">4.47 W</td><td class="s"></td></tr><tr><td><button data-t="point" data-l="1500">Bright bulb, 1500 lm</button></td><td>Point</td><td class="s">8.38 W</td><td class="s"></td></tr><tr><td><button data-t="spot" data-l="350" data-a="36" >Spotlight, 350 lm, 36°</button></td><td>Spot</td><td class="s">79.9 W</td><td class="s">51°</td></tr><tr><td><button data-t="spot" data-l="800" data-a="60" >Downlight, 800 lm, 60°</button></td><td>Spot</td><td class="s">66.7 W</td><td class="s">86°</td></tr><tr><td><button data-t="area" data-l="1000">LED strip, 1 m, 1000 lm</button></td><td>Area</td><td class="s">5.59 W</td><td class="s"></td></tr><tr><td><button data-t="area" data-l="3600">Ceiling panel, 3600 lm</button></td><td>Area</td><td class="s">20.1 W</td><td class="s"></td></tr></table></div>
+<h2>Why not the watts on the box?</h2><p>The box gives the electricity a lamp uses. Blender asks for the light it gives out. A 9 W LED bulb with 800 lumens becomes 4.47 W in Blender.</p>
+<h2>Why is a spot so much higher?</h2><p>Blender sets a spot's power as if it shone in every direction, then shows only the cone. A narrow beam needs a much larger number for the same lumens. This page works that out from the beam angle, and gives the Spot Size to type with it.</p>
+<h2>Still dark?</h2><p>Real rooms are dim for a camera. Keep the real power and raise Exposure, in Render Properties under Color Management. Start here for surfaces of medium brightness:</p><div class="tablo"><table><tr><th>Light on the surfaces</th><th class="s">Exposure</th></tr><tr><td>25 lx</td><td class="s">+3.0</td></tr><tr><td>50 lx</td><td class="s">+2.0</td></tr><tr><td>100 lx</td><td class="s">+1.0</td></tr><tr><td>200 lx</td><td class="s">0</td></tr><tr><td>500 lx</td><td class="s">−1.5</td></tr></table></div>
+<h2>Warm or cool light</h2><p>Use the light's Temperature setting for 2700 K or 4000 K. We measured the same lux with and without it. A strong colour picked by hand makes the lamp weaker.</p>
+<h2>Where the numbers come from</h2><p>1 watt in Blender counts as 179 lumens here. Blender's own code uses nearly the same value, 177.83, when it reads a <a href="https://github.com/blender/cycles/blob/main/src/util/ies.cpp">lamp maker's IES file</a>. The <a href="https://docs.blender.org/manual/en/latest/render/lights/light_object.html">Blender manual</a> lists lower powers for some bulbs. Use one rule for all lamps in a scene and their balance stays right.</p><p>We checked this page in Blender 5.3 with Cycles: point, spot, area and sun lights over a plain floor. The lux below the lamp was within 2 % of the calculation.</p>
+<h2>A whole room?</h2><p>Lighting Scheme Kit is our add-on for interiors. One click places the lamps, sets their lumens, and shows the lux on your tables and worktops. <a href="https://grainandgrid.github.io/mbk/light/">Light a sample kitchen in your browser</a>, or see the add-on.</p><a class="git" href="https://grainandgrid.gumroad.com/l/lighting-scheme-kit">See Lighting Scheme Kit</a>
+<footer>Made by <a href="https://grainandgrid.gumroad.com/">Grain &amp; Grid</a>, the makers of Lighting Scheme Kit. Not connected with the Blender Foundation. Light numbers are for design, not a certificate. <a href="https://grainandgrid.github.io/mbk/lumen/" hreflang="tr" lang="tr">Türkçe</a></footer>
+</main>
+<script>
+const S={"yer": "en", "turler": [["point", "Bulb"], ["spot", "Spot"], ["area", "Panel"], ["sun", "Sun"]], "guc": "Power", "gucs": "Strength", "lm": "Light output", "lux": "Sunlight on the ground", "ek": "Spot Size {a}°, Blend 1", "point": "Use a Point light.", "area": "Use an Area light.", "sun": "Use a Sun light.", "alti": "{x} lux, {d} m below", "genis": ", {g} m wide", "yerde": "{x} lux, facing the sun", "kopya": "Copy", "oldu": "Copied"},$=i=>document.getElementById(i),LM=1/179,R=Math.PI/180;let t="point";
+const yaz=(x,n)=>x.toLocaleString(S.yer,{maximumFractionDigits:n,minimumFractionDigits:n,useGrouping:false});
+const kat=x=>yaz(x,x>=100?0:x>=10?1:x>=.995?2:3);
+function koni(b){const h=Math.min(Math.max(b,4),150)*R/2,c=1-2*(1-Math.cos(h)),f=Math.min(178*R,2*Math.acos(Math.max(-.99,c)));return[f,(1-Math.cos(f/2))/4]}
+let duz="";
+function hesap(){const l=Math.max(0,+$("lm").value||0),b=Math.min(150,Math.max(4,+$("ac").value||36)),d=Math.max(.1,+$("uz").value||2);
+ let w=l*LM,ek="",x,yol="";const[f,pay]=koni(b);
+ if(t=="spot"){w/=pay;ek=S.ek.replace("{a}",Math.round(f/R));x=w*179/(4*Math.PI*d*d)}
+ else if(t=="area")x=l/(Math.PI*d*d);else if(t=="sun")x=l;else x=l/(4*Math.PI*d*d);
+ duz=w>=100?w.toFixed(0):w>=10?w.toFixed(1):w>=.995?w.toFixed(2):w.toFixed(3);
+ $("w").firstChild.data=kat(w);$("w").lastChild.textContent=t=="sun"?"W/m²":"W";$("ne").textContent=t=="sun"?S.gucs:S.guc;
+ $("ek").textContent=t=="sun"?S.sun:ek||S[t];$("acik").hidden=t!="spot";$("uzk").hidden=t=="sun";$("bir").textContent=t=="sun"?"lx":"lm";$("mad").textContent=t=="sun"?S.lux:S.lm;
+ if(t=="spot"){const y=150*Math.tan(b*R/2);yol=`<path d="M200 10L${200-y} 160H${200+y}Z" fill="url(#g)"/><circle cx="200" cy="10" r="5" fill="#fff"/>`}
+ else if(t=="point")yol='<ellipse cx="200" cy="72" rx="190" ry="72" fill="url(#r)"/><circle cx="200" cy="72" r="6" fill="#fff"/>';
+ else if(t=="area")yol='<path d="M150 12L20 160H380L250 12Z" fill="url(#g)"/><path d="M150 12H250" stroke="#fff" stroke-width="4"/>';
+ else yol=[...Array(9)].map((_,i)=>`<path d="M${i*52-30} 0l70 160" stroke="#ffe3b0" stroke-opacity=".7"/>`).join("");
+ $("isik").innerHTML=yol;const n=x>=10?Math.round(x):x>=1?yaz(x,1):yaz(x,2);
+ $("lx").textContent=t=="sun"?S.yerde.replace("{x}",n):S.alti.replace("{x}",n).replace("{d}",yaz(d,d%1?1:0))+(t=="spot"?S.genis.replace("{g}",yaz(2*d*Math.tan(b*R/2),1)):"")}
+function sec(k){if((k=="sun")!=(t=="sun"))$("lm").value=k=="sun"?50000:800;t=k;for(const b of $("tur").children)b.setAttribute("aria-pressed",b.dataset.k==k);hesap()}
+for(const[k,a]of S.turler){const b=document.createElement("button");b.textContent=a;b.dataset.k=k;b.onclick=()=>sec(k);$("tur").append(b)}
+for(const i of["lm","ac","uz"])$(i).oninput=hesap;
+$("al").onclick=async()=>{try{await navigator.clipboard.writeText(duz);$("al").textContent=S.oldu}catch(e){$("al").textContent=duz}setTimeout(()=>$("al").textContent=S.kopya,1600)};
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sec(b.dataset.t);$("lm").value=b.dataset.l;if(b.dataset.a)$("ac").value=b.dataset.a;hesap();$("arac").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+sec("point");
+</script></body></html>
